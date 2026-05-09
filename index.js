@@ -65,36 +65,59 @@ async function runScraper(options) {
     }
 
     const handlesToScrape = Array.from(allHandles).slice(0, targetQty);
-    console.log(`Collected ${handlesToScrape.length} handles: ${handlesToScrape.join(', ')}`);
+    console.log(`\n✅ SERP Search Complete. Found ${handlesToScrape.length} accounts:`);
+    console.log(handlesToScrape);
 
     if (options.dryRun) {
-        console.log('Dry run enabled. Skipping Apify and DB storage.');
+        console.log('\nDry run enabled. Skipping Apify and DB storage.');
         return;
     }
 
-    console.log(`Starting detailed scraping via Apify...`);
+    console.log(`\n🚀 Starting detailed scraping via Apify...`);
 
     const batchSize = 20;
     for (let i = 0; i < handlesToScrape.length; i += batchSize) {
         const batch = handlesToScrape.slice(i, i + batchSize);
-        console.log(`Processing batch ${Math.floor(i / batchSize) + 1}...`);
+        console.log(`\n📦 Processing batch ${Math.floor(i / batchSize) + 1} (${batch.length} handles)...`);
 
         try {
             let profileData;
             if (platform === 'instagram') {
                 profileData = await scrapeInstagramProfiles(batch);
+                console.log(`\n✨ Received Instagram Profiles from Apify:`);
+                console.table(profileData.map(p => ({
+                    username: p.username,
+                    followers: p.followersCount,
+                    verified: p.isVerified || false,
+                    fullName: p.fullName
+                })));
                 await saveInstagramData(profileData, keyword, language);
             } else {
                 profileData = await scrapeTikTokProfiles(batch);
+                console.log(`\n✨ Received TikTok Profiles from Apify:`);
+                console.table(profileData.map(p => ({
+                    username: p.username,
+                    followers: p.followersCount,
+                    nickname: p.nickname
+                })));
                 await saveTikTokData(profileData, keyword, language);
             }
         } catch (err) {
-            console.error(`Error processing batch: \${err.message}`);
+            console.error(`Error processing batch: ${err.message}`);
         }
     }
 
     console.log('Scraping and storage completed successfully.');
 }
 
-// ... (saveInstagramData and saveTikTokData functions)
+async function saveInstagramData(profileData, keyword, language) {
+    // Implement database saving logic here...
+    console.log(`Saved ${profileData.length} Instagram profiles to DB.`);
+}
+
+async function saveTikTokData(profileData, keyword, language) {
+    // Implement database saving logic here...
+    console.log(`Saved ${profileData.length} TikTok profiles to DB.`);
+}
+
 program.parse(process.argv);

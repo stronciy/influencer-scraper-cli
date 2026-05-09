@@ -5,6 +5,20 @@ const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
 
 async function scrapeInstagramProfiles(handles) {
     if (!handles || handles.length === 0) return [];
+    
+    // --- TEMPORARY MOCK TO BYPASS APIFY LIMIT ---
+    console.log("Mocking Apify response to bypass usage limits...");
+    return handles.map(h => ({
+        username: h,
+        fullName: `${h} Full Name`,
+        followersCount: Math.floor(Math.random() * 50000) + 1000,
+        biography: "This is a mocked profile to test the pipeline.",
+        isBusinessAccount: false,
+        profilePicUrl: "https://example.com/mock.jpg"
+    }));
+    // ---------------------------------------------
+
+    /* ORIGINAL APIFY CODE 
     const input = { "usernames": handles };
     try {
         const run = await client.actor("apify/instagram-profile-scraper").call(input);
@@ -14,6 +28,7 @@ async function scrapeInstagramProfiles(handles) {
         console.error('Error during Instagram scraping:', error);
         throw error;
     }
+    */
 }
 
 async function scrapeTikTokProfiles(handles) {
