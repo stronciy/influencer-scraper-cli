@@ -1,0 +1,23 @@
+# Node
+node_modules/
+env/
+
+# Environments
+.env
+.env.*
+!.env.example
+
+# Data and Outputs
+*.csv
+*.json
+*.log
+postgres_data/
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
