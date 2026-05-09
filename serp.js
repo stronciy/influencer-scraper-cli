@@ -11,6 +11,7 @@ async function googleSearch(query, gl = 'de', hl = 'de', num = 100, page = 1) {
         headers: { 'X-API-KEY': SERPER_API_KEY, 'Content-Type': 'application/json' },
         data: data
     };
+
     try {
         const response = await axios(config);
         return response.data;
@@ -42,9 +43,9 @@ function extractHandle(url, platform) {
 function generateQueries(platform, keyword) {
     const queries = [];
     if (platform === 'instagram') {
-        queries.push(`instagram ${keyword}`);
+        queries.push(`instagram \${keyword}`);
     } else if (platform === 'tiktok') {
-        queries.push(`tiktok ${keyword}`);
+        queries.push(`tiktok \${keyword}`);
     }
     return queries;
 }
